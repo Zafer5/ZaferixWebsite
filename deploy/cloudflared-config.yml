@@ -1,0 +1,9 @@
+# ~/.cloudflared/config.yml   (KULLANICI ve TUNNEL-ID kısımlarını değiştir)
+tunnel: zaferix-site
+credentials-file: /home/KULLANICI/.cloudflared/TUNNEL-ID.json
+ingress:
+  - hostname: zaferix.com
+    service: http://localhost:8080
+  - hostname: www.zaferix.com
+    service: http://localhost:8080
+  - service: http_status:404

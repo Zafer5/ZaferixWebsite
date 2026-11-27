@@ -1,0 +1,23 @@
+# /etc/caddy/Caddyfile
+# Caddy yalnızca laptopun içinde dinler; dışarıya Cloudflare Tunnel açar.
+http://localhost:8080 {
+	root * /var/www/site
+	encode zstd gzip
+
+	# /uygulamalar/acik-kasa -> /uygulamalar/acik-kasa.html (temiz adresler)
+	try_files {path} {path}.html {path}/index.html
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+	}
+	@static path /assets/*
+	header @static Cache-Control "public, max-age=604800"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
