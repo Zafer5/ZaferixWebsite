@@ -2,12 +2,12 @@
 """
 Zaferix site generator.
 Edit SITE / APPS below, then run:  python3 build.py
-Output goes to ./dist  (copy that folder to /var/www/site)
+Output goes to ./site  (bu klasör yayınlanan sitedir)
 """
 import html, json, os, shutil, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, "dist")
+DIST = os.path.join(ROOT, "site")
 
 # ---------------------------------------------------------------- SETTINGS
 SITE = {
@@ -28,6 +28,7 @@ SITE = {
 APPS = [
     {
         "slug": "altin-vakit",
+        "who": {"tr": 'Namaz vakitlerini takip etmek, ezanı kaçırmamak ve ibadetlerini düzenli kaydetmek isteyen herkes için. İnternet olmadan da çalıştığı için yolda ve köyde de güvenle kullanılır.', "en": 'For anyone who wants to follow prayer times, never miss the adhan and keep a steady record of their prayers. It works offline, so it can be trusted on the road and in rural areas too.'},
         "kind": "app",
         "name": "Altın Vakit",
         "full": {"tr": "Altın Vakit: Namaz Vakitleri", "en": "Altın Vakit: Prayer Times"},
@@ -77,6 +78,7 @@ APPS = [
     },
     {
         "slug": "acik-kasa",
+        "who": {"tr": 'Bakkal, büfe, kafe, nalbur, butik gibi küçük işletmeler ve esnaf için. Defter tutmak yerine satışı, gideri, stoğu ve veresiyeyi telefondan takip etmek isteyenlere.', "en": 'For small businesses and shopkeepers such as grocers, kiosks, cafés, hardware stores and boutiques who want to track sales, expenses, stock and customer credit on their phone instead of a paper ledger.'},
         "kind": "app",
         # Masaüstü sürüm hazır olunca url ve version doldur:
         "desktop": {"windows": {"url": "", "version": "", "size": "", "note": {"tr": "Masaüstü sürümü yakında", "en": "Desktop version coming soon"}}},
@@ -131,6 +133,7 @@ APPS = [
     },
     {
         "slug": "block-miner",
+        "who": {"tr": 'Kısa molalarda kafa dağıtacak, kolay öğrenilen ama bırakması zor bir bulmaca arayan her yaştan oyuncu için.', "en": 'For players of all ages looking for an easy-to-learn, hard-to-put-down puzzle for short breaks.'},
         "kind": "game",
         "name": "Block Miner",
         "full": {"tr": "Block Miner", "en": "Block Miner"},
@@ -162,6 +165,7 @@ APPS = [
     },
     {
         "slug": "cozoku",
+        "who": {"tr": 'Şifre, kelime ve mantık bulmacalarını seven, kısa sürede çözülen ama düşündüren oyunlar arayanlar için.', "en": 'For fans of code, word and logic puzzles who want quick games that still make them think.'},
         "kind": "game",
         "name": "Çözoku",
         "full": {"tr": "Çözoku: Gizli Mesaj Bulmacası", "en": "Çözoku: Secret Message Puzzle"},
@@ -244,6 +248,8 @@ T = {
     "footer_apps": "Ürünler", "rights": "Tüm hakları saklıdır.",
     "nf_h": "Sayfa bulunamadı", "nf_p": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.", "nf_btn": "Ana sayfaya dön",
     "menu": "Menü",
+    "what_h": "Ne işe yarar?", "who_h": "Kimler için?", "see_shots": "Ekran görüntüleri",
+    "prev": "Önceki", "next": "Sonraki", "close": "Kapat",
     "h1": "Oyunlar ve uygulamalar.<span> Özenle tasarlandı.</span>",
     "k_badge": "Yeni", "k_text": "Çözoku erken erişimde",
     "stats": [("4", "Oyun ve uygulama"), ("3", "Google Play'de yayında"), ("2", "Platform: Android ve Windows"), ("TR · EN", "İki dilde destek")],
@@ -299,6 +305,8 @@ T = {
     "footer_apps": "Products", "rights": "All rights reserved.",
     "nf_h": "Page not found", "nf_p": "The page you're looking for may have moved or never existed.", "nf_btn": "Back to home",
     "menu": "Menu",
+    "what_h": "What does it do?", "who_h": "Who is it for?", "see_shots": "Screenshots",
+    "prev": "Previous", "next": "Next", "close": "Close",
     "h1": "Games and apps.<span> Crafted with care.</span>",
     "k_badge": "New", "k_text": "Çözoku is in early access",
     "stats": [("4", "Games and apps"), ("3", "Live on Google Play"), ("2", "Platforms: Android and Windows"), ("TR · EN", "Support in two languages")],
@@ -453,6 +461,16 @@ def layout(l, path, title, desc, body, alt_path, ld=None, home=False):
   document.querySelectorAll('#navList a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
   const rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){{const io=new IntersectionObserver(es=>es.forEach(x=>{{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target)}}}}),{{threshold:.1}});rv.forEach(el=>io.observe(el))}}else rv.forEach(el=>el.classList.add('in'));
+  const row=document.getElementById('shotRow');
+  if(row){{
+    document.querySelectorAll('.sbtn').forEach(b=>b.addEventListener('click',()=>row.scrollBy({{left:+b.dataset.dir*row.clientWidth*.8,behavior:'smooth'}})));
+    const lb=document.getElementById('lb'),im=lb.querySelector('img'),src=[...row.querySelectorAll('img')].map(i=>i.src);let k=0;
+    const show=i=>{{k=(i+src.length)%src.length;im.src=src[k];lb.hidden=false}};
+    row.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+    lb.querySelector('.lb-x').onclick=()=>lb.hidden=true;lb.querySelector('.lb-p').onclick=()=>show(k-1);lb.querySelector('.lb-n').onclick=()=>show(k+1);
+    lb.addEventListener('click',ev=>{{if(ev.target===lb)lb.hidden=true}});
+    document.addEventListener('keydown',ev=>{{if(lb.hidden)return;if(ev.key==='Escape')lb.hidden=true;if(ev.key==='ArrowLeft')show(k-1);if(ev.key==='ArrowRight')show(k+1)}});
+  }}
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=b.dataset.done}}catch(err){{}}}}));
 }}
 </script>
@@ -473,6 +491,11 @@ def home(l):
         for a in [x for x in APPS if x["kind"] == kind]:
             href = rel(path, p_app(l, a["slug"]))
             feats = "".join(f"<li>{e(x)}</li>" for x in a["features"][l][:4])
+            if a["shots"]:
+                sh = a["shots"][:3]
+                stage_inner = '<div class="fan">' + "".join(f'<img src="{rel(path, x)}" alt="" loading="lazy">' for x in sh) + '</div>'
+            else:
+                stage_inner = f'<div class="device"><div class="scr">{icon(a, path)}<b>{e(a["name"])}</b><i></i></div></div>'
             desk = ""
             if win_info(a):
                 desk = f'<div class="desk"><div class="scr2">{e(a["name"])}</div><span>Windows · {t["dl_soon"] if not win_info(a)["url"] else t["live"]}</span></div>'
@@ -485,7 +508,7 @@ def home(l):
     <div class="btns">{play_button(a, l)}{win_button(a, l)}</div>
     <a class="detail" href="{href}">{t["more"]}</a>
   </div>
-  <a class="stage" href="{href}" aria-label="{e(a["name"])}" tabindex="-1"><div class="device"><div class="scr">{icon(a, path)}<b>{e(a["name"])}</b><i></i></div></div>{desk}</a>
+  <a class="stage" href="{href}#shots" aria-label="{e(a["name"])} {t["see_shots"]}" tabindex="-1">{stage_inner}{desk}</a>
 </article>'''
             i += 1
         return out
@@ -567,8 +590,13 @@ def app_page(l, a):
     faq = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in a["faq"][l])
     shots = ""
     if a["shots"]:
-        imgs = "".join(f'<img src="{rel(path, s)}" alt="{e(a["name"])} {i+1}" loading="lazy">' for i, s in enumerate(a["shots"]))
-        shots = f'<section class="band soft"><div class="wrap"><h2>{t["shots_h"]}</h2><div class="shots">{imgs}</div></div></section>'
+        imgs = "".join(f'<button class="shot" data-i="{i}" aria-label="{e(a["name"])} {i+1}"><img src="{rel(path, x)}" alt="{e(a["name"])} — {t["see_shots"]} {i+1}" loading="lazy"></button>' for i, x in enumerate(a["shots"]))
+        shots = f'''<section class="band shots-band" id="shots" style="--a:{a["colors"][0]};--b:{a["colors"][1]}"><div class="wrap">
+  <div class="sec-head"><div><span class="label">{t["see_shots"]}</span><h2>{e(a["name"])}</h2></div>
+  <div class="snav"><button class="sbtn" data-dir="-1" aria-label="{t["prev"]}">←</button><button class="sbtn" data-dir="1" aria-label="{t["next"]}">→</button></div></div>
+  <div class="shots" id="shotRow">{imgs}</div>
+</div></section>
+<div class="lb" id="lb" hidden><button class="lb-x" aria-label="{t["close"]}">×</button><button class="lb-p" aria-label="{t["prev"]}">‹</button><img alt=""><button class="lb-n" aria-label="{t["next"]}">›</button></div>'''
     status = t["live"] if a["status"] == "live" else t["beta"]
     subject = html.escape(f"{a['name']} - {t['support_h']}")
     body = f'''
@@ -583,10 +611,14 @@ def app_page(l, a):
     </div>
   </div>
 </section>
+{shots}
 <section class="band" style="--a:{a["colors"][0]};--b:{a["colors"][1]}">
   <div class="wrap two">
     <div>
-      <p style="font-size:18px">{e(a["long"][l])}</p>
+      <h2 style="font-size:28px">{t["what_h"]}</h2>
+      <p style="font-size:18px;margin-top:12px">{e(a["long"][l])}</p>
+      <h2 style="margin-top:40px;font-size:28px">{t["who_h"]}</h2>
+      <p style="font-size:18px;margin-top:12px;color:#c6cbd8">{e(a["who"][l])}</p>
       <h2 style="margin-top:40px;font-size:28px">{t["features_h"]}</h2>
       <ul class="feat">{feats}</ul>
       <h2 style="margin-top:48px;font-size:28px">{t["faq_h"]}</h2>
@@ -607,8 +639,7 @@ def app_page(l, a):
       <a href="{rel(path, p_priv(l, a["slug"]))}" style="font-weight:600">{t["privacy_link"]} →</a>
     </aside>
   </div>
-</section>
-{shots}'''
+</section>'''
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["full"][l],
           "operatingSystem": "ANDROID", "applicationCategory": a["ld_category"],
           "description": a["long"][l], "author": {"@type": "Organization", "name": SITE["brand"]},
@@ -724,6 +755,11 @@ def not_found():
     return path, page
 
 # ---------------------------------------------------------------- BUILD
+def load_shots():
+    import glob
+    for a in APPS:
+        a["shots"] = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(ROOT, "assets", "shots", a["slug"] + "-*.webp")))
+
 def write(path, content):
     full = os.path.join(DIST, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -731,6 +767,7 @@ def write(path, content):
         fh.write(content)
 
 def main():
+    load_shots()
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(DIST, "assets"))

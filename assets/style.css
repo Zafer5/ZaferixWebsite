@@ -269,3 +269,28 @@ footer a:hover{color:var(--ink)}
   .shots img{height:380px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.tiles{animation:none}.device,.btn,.play{transition:none}}
+
+/* ---------- screenshots ---------- */
+.fan{position:relative;width:min(420px,90%);height:400px}
+.fan img{position:absolute;top:50%;left:50%;height:360px;width:auto;border-radius:22px;box-shadow:0 40px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan img:nth-child(1){transform:translate(-50%,-50%) translateX(-34%) rotate(-8deg) scale(.86);opacity:.9}
+.fan img:nth-child(3){transform:translate(-50%,-50%) translateX(34%) rotate(8deg) scale(.86);opacity:.9}
+.fan img:nth-child(2){transform:translate(-50%,-50%);z-index:2}
+.spot:hover .fan img:nth-child(1){transform:translate(-50%,-50%) translateX(-42%) rotate(-11deg) scale(.86)}
+.spot:hover .fan img:nth-child(3){transform:translate(-50%,-50%) translateX(42%) rotate(11deg) scale(.86)}
+.fan img:only-child{transform:translate(-50%,-50%)}
+.shots-band{padding-block:clamp(48px,6vw,80px);background:radial-gradient(60% 80% at 50% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%)}
+.shots-band .sec-head{margin-bottom:28px}
+.snav{display:flex;gap:10px}
+.sbtn{width:48px;height:48px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.sbtn:hover{border-color:#4a5168}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:0;scrollbar-width:thin}
+.shot{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s}
+.shot:hover{transform:translateY(-4px)}
+.shot img{height:clamp(380px,48vw,520px);width:auto;display:block;border:0;border-radius:0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,9,.92);display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
+.lb[hidden]{display:none}
+.lb img{max-height:90vh;max-width:min(90vw,560px);border-radius:24px}
+.lb button{background:rgba(255,255,255,.08);border:1px solid var(--line-2);color:#fff;border-radius:14px;width:48px;height:48px;font-size:26px;cursor:pointer;flex:none}
+.lb-x{position:absolute;top:18px;right:18px}
+@media(max-width:600px){.fan{height:330px}.fan img{height:300px}.lb-p,.lb-n{position:absolute;bottom:20px}.lb-p{left:calc(50% - 60px)}.lb-n{right:calc(50% - 60px)}}

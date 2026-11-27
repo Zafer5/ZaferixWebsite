@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="zr" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#fbbf24"/><stop offset=".33" stop-color="#f43f5e"/><stop offset=".66" stop-color="#a855f7"/><stop offset="1" stop-color="#10b981"/>
+  </linearGradient>
+  <linearGradient id="zbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16181f"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+  <linearGradient id="zf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dce5"/></linearGradient>
+  <linearGradient id="zs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f7486"/><stop offset="1" stop-color="#2b2e38"/></linearGradient>
+  <radialGradient id="zg" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="256" height="256" rx="58" fill="url(#zr)"/>
+ <rect x="10" y="10" width="236" height="236" rx="48" fill="url(#zbg)"/>
+ <rect x="10" y="10" width="236" height="236" rx="48" fill="url(#zg)"/>
+ <path d="M70 66h126v32l-78 64h78v32H64v-32l78-64H70z" fill="url(#zs)" transform="translate(7 9)"/>
+ <path d="M70 66h126v32l-78 64h78v32H64v-32l78-64H70z" fill="url(#zf)"/>
+ <path d="M70 66h126v7H70z" fill="#fff"/>
+ <circle cx="200" cy="58" r="8" fill="#fbbf24"/>
+</svg>

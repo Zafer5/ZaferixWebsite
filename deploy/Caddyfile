@@ -1,7 +1,8 @@
 # /etc/caddy/Caddyfile
 # Caddy yalnızca laptopun içinde dinler; dışarıya Cloudflare Tunnel açar.
+# root: GitHub'dan klonladığın deponun site/ klasörü (yayinla.sh buraya kopyalar)
 http://localhost:8080 {
-	root * /var/www/site
+	root * /var/www/zaferix
 	encode zstd gzip
 
 	# /uygulamalar/acik-kasa -> /uygulamalar/acik-kasa.html (temiz adresler)

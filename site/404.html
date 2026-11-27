@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Zaferix</title>
+<meta name="description" content="Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.">
+<link rel="canonical" href="https://zaferix.com/404.html">
+<link rel="alternate" hreflang="tr" href="https://zaferix.com/404.html">
+<link rel="alternate" hreflang="en" href="https://zaferix.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaferix">
+<meta property="og:title" content="404 — Zaferix">
+<meta property="og:description" content="Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.">
+<meta property="og:url" content="https://zaferix.com/404.html">
+<meta property="og:image" content="https://zaferix.com/assets/og.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body id="top">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/index.html"><img src="/assets/favicon.svg" alt="">Zaferix</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false" aria-controls="navList">☰</button>
+    <ul id="navList"><li><a href="/index.html#oyunlar">Oyunlar</a></li><li><a href="/index.html#uygulamalar">Uygulamalar</a></li><li><a href="/index.html#hakkimda">Hakkımda</a></li><li><a href="/index.html#iletisim">İletişim</a></li><li><a class="nav-dl" href="/indir.html">İndir</a></li><li><a class="lang" href="/en/index.html" hreflang="en" lang="en">EN</a></li></ul>
+  </div>
+</header>
+<main>
+<section class="band"><div class="wrap legal" style="text-align:center;margin-inline:auto">
+<p style="font-family:var(--head);font-size:96px;font-weight:800;color:var(--cobalt-2);line-height:1">404</p>
+<h1>Sayfa bulunamadı</h1><p>Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p><p lang="en">The page you're looking for may have moved or never existed.</p>
+<p style="margin-top:28px"><a class="btn btn-ink" href="/">Ana sayfaya dön</a></p></div></section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="logo" href="/index.html"><img src="/assets/favicon.svg" alt="">Zaferix</a>
+      <p>İstanbul merkezli mobil oyun ve uygulama stüdyosu. Günlük hayatı kolaylaştıran, sade ve özenli ürünler.</p>
+      <a class="fmail" href="mailto:zaferix.destek@gmail.com">zaferix.destek@gmail.com</a>
+    </div>
+    <div><h4>Ürünler</h4><a href="/uygulamalar/altin-vakit.html">Altın Vakit</a><a href="/uygulamalar/acik-kasa.html">Açık Kasa</a><a href="/uygulamalar/block-miner.html">Block Miner</a><a href="/uygulamalar/cozoku.html">Çözoku</a></div>
+    <div><h4>Site</h4><a href="/index.html#hakkimda">Hakkımda</a><a href="/index.html#iletisim">İletişim</a><a href="/indir.html">İndirme merkezi</a><a href="/gizlilik.html">Gizlilik politikaları</a><a href="/en/index.html">English</a></div>
+  </div>
+  <div class="wrap fbottom"><span>© 2026 Zaferix · İstanbul. Tüm hakları saklıdır.</span><a href="#top" class="totop">Başa dön ↑</a></div>
+</footer>
+<script>
+{
+  const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
+  btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('#navList a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('in'));
+  const row=document.getElementById('shotRow');
+  if(row){
+    document.querySelectorAll('.sbtn').forEach(b=>b.addEventListener('click',()=>row.scrollBy({left:+b.dataset.dir*row.clientWidth*.8,behavior:'smooth'})));
+    const lb=document.getElementById('lb'),im=lb.querySelector('img'),src=[...row.querySelectorAll('img')].map(i=>i.src);let k=0;
+    const show=i=>{k=(i+src.length)%src.length;im.src=src[k];lb.hidden=false};
+    row.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+    lb.querySelector('.lb-x').onclick=()=>lb.hidden=true;lb.querySelector('.lb-p').onclick=()=>show(k-1);lb.querySelector('.lb-n').onclick=()=>show(k+1);
+    lb.addEventListener('click',ev=>{if(ev.target===lb)lb.hidden=true});
+    document.addEventListener('keydown',ev=>{if(lb.hidden)return;if(ev.key==='Escape')lb.hidden=true;if(ev.key==='ArrowLeft')show(k-1);if(ev.key==='ArrowRight')show(k+1)});
+  }
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=b.dataset.done}catch(err){}}));
+}
+</script>
+</body>
+</html>
